@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        margin: 0;
+        width: 100vw;
+        height: 100vh;
+        background: radial-gradient(circle at center, #111 0%, #000 70%);
+        font-family: Arial, Helvetica, sans-serif;
+        color: #fff;
+        text-align: center;
+        overflow: hidden;
+    }
+
+    /* LOGOS */
+    .logo-left {
+        position: absolute;
+        top: 40px;
+        left: 40px;
+        width: 190px;
+    }
+
+    .logo-right {
+        position: absolute;
+        top: 50px;
+        right: 40px;
+        width: 120px;
+    }
+
+    .container {
+        height: 120%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    h1 {
+        font-size: 6vw;
+        color: #ff2a2a;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        font-size: 3vw;
+        margin-bottom: 30px;
+    }
+
+    .countdown {
+        font-size: 4vw;
+        letter-spacing: 4px;
+    }
+
+    .label {
+        font-size: 1.5vw;
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- LEFT LOGO -->
+<img src="logo-hotel.png" class="logo-left" alt="Hotel Logo">
+
+<!-- RIGHT LOGO -->
+<img src="logo-operator.png" class="logo-right" alt="Operator Logo">
+
+
+<div class="container">
+    <h1>🎆 HAPPY NEW YEAR 2026 🎆</h1>
+    <h2>Countdown Begins</h2>
+
+    <div class="countdown" id="countdown">Loading…</div>
+    <div class="label">Days : Hours : Minutes : Seconds</div>
+</div>
+
+<script>
+const targetDate = new Date("January 1, 2026 00:00:00").getTime();
+
+setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+        document.getElementById("countdown").innerHTML = "🎉 WELCOME 2026 🎉";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `${days} : ${hours} : ${minutes} : ${seconds}`;
+}, 1000);
+</script>
+
+</body>
+</html>
